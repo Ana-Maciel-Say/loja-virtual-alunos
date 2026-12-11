@@ -8,6 +8,7 @@ import pytest
 
 from carrinho import Carrinho
 from descontos.cupom import aplica_cupom
+from erros import CupomInvalido
 from frete import calcula_frete
 
 
@@ -16,7 +17,9 @@ def test_aplica_cupom():
     # assert resultado == aplica_cupom(100, "PROMO10")
 
     # test_aplica_cupom compara a função com ela mesma. Isso é sempre verdadeiro, qualquer que seja o resultado. Falta um valor esperado, escrito à mão.
-    assert aplica_cupom(100, "PROMO10") == 90
+
+    # CORREÇÃO: 
+    assert resultado == 90.0
 
 
 def test_cupom_invalido():
@@ -26,16 +29,20 @@ def test_cupom_invalido():
     #     pass
 
     # Se a função lançar erro, o teste passa. Se não lançar erro nenhum, o teste também passa. Além disso, o except Exception é amplo demais e ignoraria qualquer bug.
-    with pytest.raises(ValueError, match="cupom inválido"):
+
+    # CORREÇÃO: 
+    with pytest.raises(CupomInvalido, match="Cupom inexistente"):
         aplica_cupom(100, "XYZ")
-    
 
 
 def test_frete():
     #assert calcula_frete(total=200, peso=3) is not None
 
     # test_frete só garante que a função retorna alguma coisa. Se calcula_frete retornar 0, -50 ou "banana", o teste passa.
-    assert calcula_frete(total=200, peso=3) == 15.0
+
+    # CORREÇÃO: 
+    assert calcula_frete(total=200, peso=3) == 0.0
+    assert calcula_frete(total=100, peso=3) == 7.5
 
 
 def test_total_carrinho():
@@ -44,4 +51,6 @@ def test_total_carrinho():
     # assert c.total() == c.total()
 
     # test_total_carrinho tem o mesmo problema do primeiro: c.total() == c.total() é sempre verdadeiro. O teste monta um carrinho com valor conhecido (2 × 30,0) e depois não usa isso.
+
+    #CORREÇÃO:
     assert c.total() == 60.0
